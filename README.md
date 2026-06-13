@@ -1,6 +1,6 @@
 # Beyond the Bandaid
 
-[![CI](https://github.com/jordyjanssens/beyond-the-bandaid/actions/workflows/ci.yml/badge.svg)](https://github.com/jordyjanssens/beyond-the-bandaid/actions/workflows/ci.yml)
+[![CI](https://github.com/jordyjjanssens-spec/beyond-the-bandaid/actions/workflows/ci.yml/badge.svg)](https://github.com/jordyjjanssens-spec/beyond-the-bandaid/actions/workflows/ci.yml)
 
 > **RPA is usually a bandaid.** Robots imitate humans at a UI because legacy systems offer no other door in. This project builds the same business process three times — manually on two convincingly painful mock legacy apps, then with a properly engineered UiPath robot, then with an API-first integration layer where AI agents handle the fuzzy parts and deterministic rules handle the rest — and compares them honestly.
 
