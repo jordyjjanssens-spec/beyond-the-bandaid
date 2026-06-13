@@ -1,0 +1,4 @@
+# Only generate.py needs these. validate.py uses the standard library only,
+# so CI can run the validator without installing anything.
+reportlab>=4.0
+Pillow>=10.0

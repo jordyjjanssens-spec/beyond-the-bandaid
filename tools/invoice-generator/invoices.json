@@ -1,0 +1,141 @@
+{
+  "_comment": "Canonical sample-invoice manifest for Beyond the Bandaid. INPUTS (codes, descriptions, qty, unit_price, contract_price, ordering_department) describe what the vendor sent and what the clerk supplies; EXPECTED outputs (internal_item_number, expected_cost_center, expected_tax_code, expected_route, exception_type) are the correct result of running the line through the master data and decision tables DT1-DT3. validate.py recomputes the expected outputs from docs/process/decision-tables/*.csv and asserts they match these values, so this file cannot drift from the rules unnoticed. generate.py renders each invoice to PDF (digital = vector PDF, scanned = rasterised image PDF with skew + noise).",
+  "currency": "EUR",
+  "vendors": {
+    "V-1001": {"name": "Bevestigingstechniek De Clercq BV", "country": "BE", "address": "Industrieweg 12, 9000 Gent, Belgium", "vat": "BE 0123.456.789"},
+    "V-1002": {"name": "ElektroGroothandel Maes NV", "country": "BE", "address": "Nijverheidslaan 88, 2800 Mechelen, Belgium", "vat": "BE 0234.567.890"},
+    "V-1003": {"name": "Van Dijk Industrial Supplies B.V.", "country": "NL", "address": "Handelsstraat 5, 5611 Eindhoven, Netherlands", "vat": "NL 812345678B01"},
+    "V-1004": {"name": "Werkzeughaus Brandt GmbH", "country": "DE", "address": "Gewerbestrasse 40, 50667 Koeln, Germany", "vat": "DE 345678901"},
+    "V-1005": {"name": "OfficePoint Belgium BVBA", "country": "BE", "address": "Bureaulaan 3, 1000 Brussel, Belgium", "vat": "BE 0456.789.012"}
+  },
+  "invoices": [
+    {
+      "id": "INV-2026-0001", "case": "happy_path", "render": "digital",
+      "vendor_code": "V-1001", "invoice_date": "2026-05-04", "ordering_department": "PROD",
+      "lines": [
+        {"vendor_item_code": "DC-8840", "description": "Zeskantbout M8x40 RVS A2", "match_type": "by_code", "internal_item_number": "ITM-10001", "category": "FAST", "qty": 500, "unit_price": 0.18, "contract_price": 0.18, "expected_cost_center": "CC-100", "expected_tax_code": "V21", "expected_route": "AUTO_APPROVE", "exception_type": null},
+        {"vendor_item_code": "DC-NM8", "description": "Zeskantmoer M8 RVS A2", "match_type": "by_code", "internal_item_number": "ITM-10003", "category": "FAST", "qty": 500, "unit_price": 0.06, "contract_price": 0.06, "expected_cost_center": "CC-100", "expected_tax_code": "V21", "expected_route": "AUTO_APPROVE", "exception_type": null},
+        {"vendor_item_code": "DC-WF8", "description": "Sluitring vlak M8 DIN 125", "match_type": "by_code", "internal_item_number": "ITM-10004", "category": "FAST", "qty": 1000, "unit_price": 0.02, "contract_price": 0.02, "expected_cost_center": "CC-100", "expected_tax_code": "V21", "expected_route": "AUTO_APPROVE", "exception_type": null}
+      ]
+    },
+    {
+      "id": "INV-2026-0002", "case": "happy_path", "render": "digital",
+      "vendor_code": "V-1002", "invoice_date": "2026-05-06", "ordering_department": "MAINT",
+      "lines": [
+        {"vendor_item_code": "EM-XVB325", "description": "Kabel XVB 3G2.5 per meter", "match_type": "by_code", "internal_item_number": "ITM-20001", "category": "ELEC", "qty": 100, "unit_price": 1.42, "contract_price": 1.42, "expected_cost_center": "CC-200", "expected_tax_code": "V21", "expected_route": "AUTO_APPROVE", "exception_type": null},
+        {"vendor_item_code": "EM-LT812", "description": "LED TL-buis T8 120cm 18W 4000K", "match_type": "by_code", "internal_item_number": "ITM-20003", "category": "ELEC", "qty": 20, "unit_price": 6.90, "contract_price": 6.90, "expected_cost_center": "CC-200", "expected_tax_code": "V21", "expected_route": "AUTO_APPROVE", "exception_type": null}
+      ]
+    },
+    {
+      "id": "INV-2026-0003", "case": "happy_path", "render": "digital",
+      "vendor_code": "V-1005", "invoice_date": "2026-05-08", "ordering_department": "MAINT",
+      "lines": [
+        {"vendor_item_code": "OP-A4-80", "description": "Kopieerpapier A4 80g doos 5x500", "match_type": "by_code", "internal_item_number": "ITM-50001", "category": "OFFC", "qty": 10, "unit_price": 24.90, "contract_price": 24.90, "expected_cost_center": "CC-400", "expected_tax_code": "V21", "expected_route": "AUTO_APPROVE", "exception_type": null},
+        {"vendor_item_code": "OP-WBM-10", "description": "Whiteboardmarker assorti doos 10", "match_type": "by_code", "internal_item_number": "ITM-50003", "category": "OFFC", "qty": 5, "unit_price": 8.60, "contract_price": 8.60, "expected_cost_center": "CC-400", "expected_tax_code": "V21", "expected_route": "AUTO_APPROVE", "exception_type": null}
+      ]
+    },
+    {
+      "id": "INV-2026-0004", "case": "happy_path", "render": "digital",
+      "vendor_code": "V-1003", "invoice_date": "2026-05-11", "ordering_department": "MAINT",
+      "lines": [
+        {"vendor_item_code": "VD-SG-100", "description": "Veiligheidsbril helder anti-condens", "match_type": "by_code", "internal_item_number": "ITM-30001", "category": "SAFE", "qty": 50, "unit_price": 3.20, "contract_price": 3.20, "expected_cost_center": "CC-300", "expected_tax_code": "ICV", "expected_route": "AUTO_APPROVE", "exception_type": null},
+        {"vendor_item_code": "VD-GL-NC10", "description": "Handschoen nitril snijklasse C maat 10", "match_type": "by_code", "internal_item_number": "ITM-30002", "category": "SAFE", "qty": 40, "unit_price": 4.85, "contract_price": 4.85, "expected_cost_center": "CC-300", "expected_tax_code": "ICV", "expected_route": "AUTO_APPROVE", "exception_type": null}
+      ]
+    },
+    {
+      "id": "INV-2026-0005", "case": "happy_path", "render": "digital",
+      "vendor_code": "V-1004", "invoice_date": "2026-05-13", "ordering_department": "MAINT",
+      "lines": [
+        {"vendor_item_code": "WB-BS25", "description": "Bohrer-Set HSS-G 1-13mm 25-teilig", "match_type": "by_code", "internal_item_number": "ITM-40001", "category": "TOOL", "qty": 5, "unit_price": 34.50, "contract_price": 34.50, "expected_cost_center": "CC-200", "expected_tax_code": "ICV", "expected_route": "AUTO_APPROVE", "exception_type": null}
+      ]
+    },
+    {
+      "id": "INV-2026-0006", "case": "over_threshold_team", "render": "digital",
+      "vendor_code": "V-1002", "invoice_date": "2026-05-15", "ordering_department": "PROD",
+      "lines": [
+        {"vendor_item_code": "EM-FD22", "description": "Frequentieregelaar 2.2kW 400V IP20", "match_type": "by_code", "internal_item_number": "ITM-20005", "category": "ELEC", "qty": 3, "unit_price": 412.00, "contract_price": 412.00, "expected_cost_center": "CC-100", "expected_tax_code": "V21", "expected_route": "TEAM_MANAGER", "exception_type": null}
+      ]
+    },
+    {
+      "id": "INV-2026-0007", "case": "over_threshold_senior", "render": "digital",
+      "vendor_code": "V-1004", "invoice_date": "2026-05-18", "ordering_department": "MAINT",
+      "lines": [
+        {"vendor_item_code": "WB-WB1575", "description": "Werkbank Stahl 1500x750 mit Schublade", "match_type": "by_code", "internal_item_number": "ITM-40004", "category": "TOOL", "qty": 10, "unit_price": 638.00, "contract_price": 638.00, "expected_cost_center": "CC-200", "expected_tax_code": "ICV", "expected_route": "SENIOR_MANAGER", "exception_type": null}
+      ]
+    },
+    {
+      "id": "INV-2026-0008", "case": "price_deviation", "render": "digital",
+      "vendor_code": "V-1001", "invoice_date": "2026-05-20", "ordering_department": "PROD",
+      "lines": [
+        {"vendor_item_code": "DC-8840", "description": "Zeskantbout M8x40 RVS A2", "match_type": "by_code", "internal_item_number": "ITM-10001", "category": "FAST", "qty": 1000, "unit_price": 0.21, "contract_price": 0.18, "expected_cost_center": "CC-100", "expected_tax_code": "V21", "expected_route": "TEAM_MANAGER", "exception_type": null}
+      ]
+    },
+    {
+      "id": "INV-2026-0009", "case": "price_deviation", "render": "digital",
+      "vendor_code": "V-1002", "invoice_date": "2026-05-22", "ordering_department": "MAINT",
+      "lines": [
+        {"vendor_item_code": "EM-CB216", "description": "Automaat 2P 16A C-curve", "match_type": "by_code", "internal_item_number": "ITM-20002", "category": "ELEC", "qty": 20, "unit_price": 13.20, "contract_price": 12.50, "expected_cost_center": "CC-200", "expected_tax_code": "V21", "expected_route": "TEAM_MANAGER", "exception_type": null}
+      ]
+    },
+    {
+      "id": "INV-2026-0010", "case": "scanned", "render": "scanned",
+      "vendor_code": "V-1003", "invoice_date": "2026-05-25", "ordering_department": "MAINT",
+      "lines": [
+        {"vendor_item_code": "VD-EP-200", "description": "Oordoppen foam SNR 37dB doos 200", "match_type": "by_code", "internal_item_number": "ITM-30004", "category": "SAFE", "qty": 5, "unit_price": 21.00, "contract_price": 21.00, "expected_cost_center": "CC-300", "expected_tax_code": "ICV", "expected_route": "AUTO_APPROVE", "exception_type": null},
+        {"vendor_item_code": "VD-HM-EN397", "description": "Veiligheidshelm wit EN 397", "match_type": "by_code", "internal_item_number": "ITM-30003", "category": "SAFE", "qty": 10, "unit_price": 11.40, "contract_price": 11.40, "expected_cost_center": "CC-300", "expected_tax_code": "ICV", "expected_route": "AUTO_APPROVE", "exception_type": null}
+      ]
+    },
+    {
+      "id": "INV-2026-0011", "case": "scanned", "render": "scanned",
+      "vendor_code": "V-1005", "invoice_date": "2026-05-27", "ordering_department": "MAINT",
+      "lines": [
+        {"vendor_item_code": "OP-TNR-BK", "description": "Tonercartridge zwart high yield", "match_type": "by_code", "internal_item_number": "ITM-50002", "category": "OFFC", "qty": 4, "unit_price": 84.00, "contract_price": 84.00, "expected_cost_center": "CC-400", "expected_tax_code": "V21", "expected_route": "AUTO_APPROVE", "exception_type": null}
+      ]
+    },
+    {
+      "id": "INV-2026-0012", "case": "description_only", "render": "digital",
+      "vendor_code": "V-1001", "invoice_date": "2026-05-29", "ordering_department": "MAINT",
+      "lines": [
+        {"vendor_item_code": "DC-TR10", "description": "Draadstang M10 x 1000mm, kwaliteit 8.8, verzinkt", "match_type": "fuzzy_description", "internal_item_number": "ITM-10005", "category": "FAST", "qty": 50, "unit_price": 2.85, "contract_price": 2.85, "expected_cost_center": "CC-200", "expected_tax_code": "V21", "expected_route": "AUTO_APPROVE", "exception_type": null}
+      ]
+    },
+    {
+      "id": "INV-2026-0013", "case": "description_only", "render": "digital",
+      "vendor_code": "V-1004", "invoice_date": "2026-06-02", "ordering_department": "MAINT",
+      "lines": [
+        {"vendor_item_code": "WB-DMS200", "description": "Drehmomentschluessel 1/2 Zoll 40-200 Nm", "match_type": "fuzzy_description", "internal_item_number": "ITM-40003", "category": "TOOL", "qty": 2, "unit_price": 76.30, "contract_price": 76.30, "expected_cost_center": "CC-200", "expected_tax_code": "ICV", "expected_route": "AUTO_APPROVE", "exception_type": null}
+      ]
+    },
+    {
+      "id": "INV-2026-0014", "case": "unknown_item", "render": "digital",
+      "vendor_code": "V-1002", "invoice_date": "2026-06-04", "ordering_department": "MAINT",
+      "lines": [
+        {"vendor_item_code": "EM-LT812", "description": "LED TL-buis T8 120cm 18W 4000K", "match_type": "by_code", "internal_item_number": "ITM-20003", "category": "ELEC", "qty": 10, "unit_price": 6.90, "contract_price": 6.90, "expected_cost_center": "CC-200", "expected_tax_code": "V21", "expected_route": "AUTO_APPROVE", "exception_type": null},
+        {"vendor_item_code": "EM-CG20", "description": "Wartel M20 messing vernikkeld", "match_type": "by_code", "internal_item_number": null, "category": null, "qty": 30, "unit_price": 1.10, "contract_price": null, "expected_cost_center": null, "expected_tax_code": null, "expected_route": "EXCEPTION", "exception_type": "unknown_item"}
+      ]
+    },
+    {
+      "id": "INV-2026-0015", "case": "multi_page", "render": "digital",
+      "vendor_code": "V-1001", "invoice_date": "2026-06-08", "ordering_department": "PROD",
+      "_note": "Consolidated monthly fastener order, split per delivery batch and destination department — exercises VeteranERP pagination (10/page) and one LedgerMaster Add-line postback per row.",
+      "lines": [
+        {"vendor_item_code": "DC-8840", "description": "Zeskantbout M8x40 RVS A2", "match_type": "by_code", "internal_item_number": "ITM-10001", "category": "FAST", "qty": 1000, "unit_price": 0.18, "contract_price": 0.18, "ordering_department": "PROD", "expected_cost_center": "CC-100", "expected_tax_code": "V21", "expected_route": "AUTO_APPROVE", "exception_type": null},
+        {"vendor_item_code": "DC-8840", "description": "Zeskantbout M8x40 RVS A2", "match_type": "by_code", "internal_item_number": "ITM-10001", "category": "FAST", "qty": 500, "unit_price": 0.18, "contract_price": 0.18, "ordering_department": "MAINT", "expected_cost_center": "CC-200", "expected_tax_code": "V21", "expected_route": "AUTO_APPROVE", "exception_type": null},
+        {"vendor_item_code": "DC-1060", "description": "Zeskantbout M10x60 RVS A2", "match_type": "by_code", "internal_item_number": "ITM-10002", "category": "FAST", "qty": 800, "unit_price": 0.32, "contract_price": 0.32, "ordering_department": "PROD", "expected_cost_center": "CC-100", "expected_tax_code": "V21", "expected_route": "AUTO_APPROVE", "exception_type": null},
+        {"vendor_item_code": "DC-1060", "description": "Zeskantbout M10x60 RVS A2", "match_type": "by_code", "internal_item_number": "ITM-10002", "category": "FAST", "qty": 300, "unit_price": 0.32, "contract_price": 0.32, "ordering_department": "MAINT", "expected_cost_center": "CC-200", "expected_tax_code": "V21", "expected_route": "AUTO_APPROVE", "exception_type": null},
+        {"vendor_item_code": "DC-NM8", "description": "Zeskantmoer M8 RVS A2", "match_type": "by_code", "internal_item_number": "ITM-10003", "category": "FAST", "qty": 2000, "unit_price": 0.06, "contract_price": 0.06, "ordering_department": "PROD", "expected_cost_center": "CC-100", "expected_tax_code": "V21", "expected_route": "AUTO_APPROVE", "exception_type": null},
+        {"vendor_item_code": "DC-NM8", "description": "Zeskantmoer M8 RVS A2", "match_type": "by_code", "internal_item_number": "ITM-10003", "category": "FAST", "qty": 1000, "unit_price": 0.06, "contract_price": 0.06, "ordering_department": "MAINT", "expected_cost_center": "CC-200", "expected_tax_code": "V21", "expected_route": "AUTO_APPROVE", "exception_type": null},
+        {"vendor_item_code": "DC-WF8", "description": "Sluitring vlak M8 DIN 125", "match_type": "by_code", "internal_item_number": "ITM-10004", "category": "FAST", "qty": 5000, "unit_price": 0.02, "contract_price": 0.02, "ordering_department": "PROD", "expected_cost_center": "CC-100", "expected_tax_code": "V21", "expected_route": "AUTO_APPROVE", "exception_type": null},
+        {"vendor_item_code": "DC-WF8", "description": "Sluitring vlak M8 DIN 125", "match_type": "by_code", "internal_item_number": "ITM-10004", "category": "FAST", "qty": 3000, "unit_price": 0.02, "contract_price": 0.02, "ordering_department": "MAINT", "expected_cost_center": "CC-200", "expected_tax_code": "V21", "expected_route": "AUTO_APPROVE", "exception_type": null},
+        {"vendor_item_code": "DC-8840", "description": "Zeskantbout M8x40 RVS A2", "match_type": "by_code", "internal_item_number": "ITM-10001", "category": "FAST", "qty": 1500, "unit_price": 0.18, "contract_price": 0.18, "ordering_department": "PROD", "expected_cost_center": "CC-100", "expected_tax_code": "V21", "expected_route": "AUTO_APPROVE", "exception_type": null},
+        {"vendor_item_code": "DC-1060", "description": "Zeskantbout M10x60 RVS A2", "match_type": "by_code", "internal_item_number": "ITM-10002", "category": "FAST", "qty": 1200, "unit_price": 0.32, "contract_price": 0.32, "ordering_department": "PROD", "expected_cost_center": "CC-100", "expected_tax_code": "V21", "expected_route": "AUTO_APPROVE", "exception_type": null},
+        {"vendor_item_code": "DC-NM8", "description": "Zeskantmoer M8 RVS A2", "match_type": "by_code", "internal_item_number": "ITM-10003", "category": "FAST", "qty": 1500, "unit_price": 0.06, "contract_price": 0.06, "ordering_department": "MAINT", "expected_cost_center": "CC-200", "expected_tax_code": "V21", "expected_route": "AUTO_APPROVE", "exception_type": null},
+        {"vendor_item_code": "DC-WF8", "description": "Sluitring vlak M8 DIN 125", "match_type": "by_code", "internal_item_number": "ITM-10004", "category": "FAST", "qty": 4000, "unit_price": 0.02, "contract_price": 0.02, "ordering_department": "MAINT", "expected_cost_center": "CC-200", "expected_tax_code": "V21", "expected_route": "AUTO_APPROVE", "exception_type": null},
+        {"vendor_item_code": "DC-8840", "description": "Zeskantbout M8x40 RVS A2", "match_type": "by_code", "internal_item_number": "ITM-10001", "category": "FAST", "qty": 900, "unit_price": 0.18, "contract_price": 0.18, "ordering_department": "MAINT", "expected_cost_center": "CC-200", "expected_tax_code": "V21", "expected_route": "AUTO_APPROVE", "exception_type": null},
+        {"vendor_item_code": "DC-1060", "description": "Zeskantbout M10x60 RVS A2", "match_type": "by_code", "internal_item_number": "ITM-10002", "category": "FAST", "qty": 400, "unit_price": 0.32, "contract_price": 0.32, "ordering_department": "PROD", "expected_cost_center": "CC-100", "expected_tax_code": "V21", "expected_route": "AUTO_APPROVE", "exception_type": null},
+        {"vendor_item_code": "DC-TR10", "description": "Draadstang M10 x 1000mm, kwaliteit 8.8, verzinkt", "match_type": "fuzzy_description", "internal_item_number": "ITM-10005", "category": "FAST", "qty": 40, "unit_price": 2.85, "contract_price": 2.85, "ordering_department": "MAINT", "expected_cost_center": "CC-200", "expected_tax_code": "V21", "expected_route": "AUTO_APPROVE", "exception_type": null},
+        {"vendor_item_code": "DC-TR10", "description": "Draadstang M10 x 1000mm, kwaliteit 8.8, verzinkt", "match_type": "fuzzy_description", "internal_item_number": "ITM-10005", "category": "FAST", "qty": 20, "unit_price": 2.85, "contract_price": 2.85, "ordering_department": "PROD", "expected_cost_center": "CC-100", "expected_tax_code": "V21", "expected_route": "AUTO_APPROVE", "exception_type": null}
+      ]
+    }
+  ]
+}
