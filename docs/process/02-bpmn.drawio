@@ -1,0 +1,105 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="as-is-bpmn" name="AS-IS process">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="700" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- Lanes -->
+        <mxCell id="laneClerk" value="Clerk" style="swimlane;horizontal=0;startSize=30;fillColor=#ffffff;strokeColor=#7a93c0;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="1600" height="210" as="geometry"/>
+        </mxCell>
+        <mxCell id="laneErp" value="VeteranERP" style="swimlane;horizontal=0;startSize=30;fillColor=#fafbfe;strokeColor=#7a93c0;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="250" width="1600" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="laneMgr" value="Manager" style="swimlane;horizontal=0;startSize=30;fillColor=#ffffff;strokeColor=#7a93c0;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="380" width="1600" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="laneLm" value="LedgerMaster 98" style="swimlane;horizontal=0;startSize=30;fillColor=#fafbfe;strokeColor=#7a93c0;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="490" width="1600" height="130" as="geometry"/>
+        </mxCell>
+
+        <!-- Clerk lane children -->
+        <mxCell id="start" value="Invoice&#10;arrives" style="ellipse;whiteSpace=wrap;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="laneClerk">
+          <mxGeometry x="60" y="80" width="44" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="t1" value="Open &amp; read invoice; identify vendor" style="rounded=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="laneClerk">
+          <mxGeometry x="140" y="77" width="150" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="t2" value="Look up each line (by code / description)" style="rounded=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="laneClerk">
+          <mxGeometry x="320" y="77" width="160" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="d1" value="Item resolved?" style="rhombus;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="laneClerk">
+          <mxGeometry x="540" y="72" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="excEnd" value="Exception queue" style="ellipse;whiteSpace=wrap;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=3;" vertex="1" parent="laneClerk">
+          <mxGeometry x="582" y="8" width="36" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="t3" value="Enrich line: apply DT1-DT3" style="rounded=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="laneClerk">
+          <mxGeometry x="720" y="77" width="150" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="d2" value="Approval required?" style="rhombus;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="laneClerk">
+          <mxGeometry x="930" y="72" width="120" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- VeteranERP lane child -->
+        <mxCell id="v1" value="Search item: exact match, paginated. Return category, GL account, contract price." style="whiteSpace=wrap;fillColor=#f5f5f5;strokeColor=#999999;" vertex="1" parent="laneErp">
+          <mxGeometry x="320" y="28" width="200" height="66" as="geometry"/>
+        </mxCell>
+
+        <!-- Manager lane child -->
+        <mxCell id="m1" value="Review line; approve or reject" style="rounded=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="laneMgr">
+          <mxGeometry x="1050" y="22" width="170" height="50" as="geometry"/>
+        </mxCell>
+
+        <!-- LedgerMaster lane children -->
+        <mxCell id="l1" value="Create order (one postback per line); record confirmation no." style="whiteSpace=wrap;fillColor=#f5f5f5;strokeColor=#999999;" vertex="1" parent="laneLm">
+          <mxGeometry x="1050" y="28" width="230" height="66" as="geometry"/>
+        </mxCell>
+        <mxCell id="end" value="PO&#10;created" style="ellipse;whiteSpace=wrap;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=3;" vertex="1" parent="laneLm">
+          <mxGeometry x="1360" y="38" width="46" height="46" as="geometry"/>
+        </mxCell>
+
+        <!-- Edges -->
+        <mxCell id="e_s_t1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;" edge="1" parent="1" source="start" target="t1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_t1_t2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;" edge="1" parent="1" source="t1" target="t2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_t2_d1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;" edge="1" parent="1" source="t2" target="d1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_d1_exc" value="no" style="edgeStyle=orthogonalEdgeStyle;rounded=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;" edge="1" parent="1" source="d1" target="excEnd">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_d1_t3" value="yes" style="edgeStyle=orthogonalEdgeStyle;rounded=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" edge="1" parent="1" source="d1" target="t3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_t3_d2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;" edge="1" parent="1" source="t3" target="d2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_t2_v1" value="look up / return data" style="edgeStyle=orthogonalEdgeStyle;rounded=1;dashed=1;startArrow=open;endArrow=open;strokeColor=#888888;" edge="1" parent="1" source="t2" target="v1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_d2_m1" value="yes" style="edgeStyle=orthogonalEdgeStyle;rounded=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" edge="1" parent="1" source="d2" target="m1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_d2_l1" value="no (auto-approve)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" edge="1" parent="1" source="d2" target="l1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1530" y="150"/>
+              <mxPoint x="1530" y="560"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_m1_l1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;" edge="1" parent="1" source="m1" target="l1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_l1_end" style="edgeStyle=orthogonalEdgeStyle;rounded=1;" edge="1" parent="1" source="l1" target="end">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,5 @@
+row_order,min_line_value,max_line_value,max_price_deviation_pct,route
+1,,500,2,AUTO_APPROVE
+2,,5000,,TEAM_MANAGER
+3,5000,,,SENIOR_MANAGER
+4,,,,EXCEPTION

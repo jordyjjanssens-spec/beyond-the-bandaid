@@ -1,0 +1,9 @@
+row_order,item_category,ordering_department,cost_center
+1,FAST,PROD,CC-100
+2,FAST,MAINT,CC-200
+3,ELEC,PROD,CC-100
+4,ELEC,MAINT,CC-200
+5,SAFE,*,CC-300
+6,TOOL,MAINT,CC-200
+7,TOOL,PROD,CC-100
+8,OFFC,*,CC-400
