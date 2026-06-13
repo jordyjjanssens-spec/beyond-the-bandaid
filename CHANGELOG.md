@@ -5,8 +5,8 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
-### Added — Act 1, Week 1
-- Repository skeleton: solution, docker-compose with two placeholder .NET 8 apps, CI workflow.
-- EF Core data model (shared entities, one DbContext per legacy app) and idempotent seeder.
-- Seeder idempotency tests.
-- ADR-001 (web pastiche over desktop apps), ADR-002 (SQLite, one database per app).
+### Added — Act 1, Week 2 (process documentation)
+- `docs/process/`: AS-IS process narrative, BPMN swimlane diagram (`.drawio` source + exported SVG), decision-table documentation, and exception catalogue.
+- Decision tables DT1–DT3 mirrored as CSV under `docs/process/decision-tables/` (rules as data).
+
+### Added — Act 1

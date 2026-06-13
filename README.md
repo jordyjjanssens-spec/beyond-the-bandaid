@@ -14,6 +14,24 @@
 
 The business process: vendor invoice (PDF) → item lookup → rule-based enrichment → optional approval → purchase order entry. A canonical RPA case, chosen deliberately.
 
+## Process, rules & sample data (Act 1)
+
+The functional baseline that all three acts share is documented in
+[`docs/process/`](docs/process/):
+
+- [AS-IS process](docs/process/01-as-is-process.md) and its [BPMN](docs/process/02-bpmn.svg)
+- [Decision tables DT1–DT3](docs/process/03-decision-tables.md) (rules as data)
+- [Exception catalogue](docs/process/04-exception-catalogue.md)
+
+The 15 sample invoices live in
+[`tools/invoice-generator/samples/`](tools/invoice-generator/samples/) — clean,
+over-threshold, price-deviation, scanned, description-only (fuzzy-match),
+unknown-item and multi-page cases, all generated from a single
+[manifest](tools/invoice-generator/invoices.json).
+[`validate.py`](tools/invoice-generator/validate.py) recomputes every line's
+routing from the decision tables and asserts it matches the manifest, so the
+sample set can never silently drift from the rules (it runs in CI).
+
 ## Quickstart
 
 ```bash
@@ -31,26 +49,4 @@ Both apps are currently Week-1 placeholders; the legacy pastiche lands in Act 1,
 dotnet run --project seed/Bandaid.Seeder
 ```
 
-Creates `data/veteran-erp.db` and `data/ledgermaster98.db` (SQLite) and fills them with the shared seed set. The script is idempotent — run it as often as you like.
-
-## Repository layout
-
-```
-apps/            VeteranERP & LedgerMaster 98 (deliberately legacy-styled web apps)
-seed/            Shared EF Core data model + idempotent seeder
-docs/adr/        Architecture decision records
-docs/process/    AS-IS process, BPMN, decision tables (Act 1)
-tools/           Invoice PDF generator (Act 1)
-automation/      UiPath project (Act 2)
-integration/     API layer + AI agent services (Act 3)
-```
-
-## Why this exists
-
-The mock legacy apps are fictional pastiches "inspired by WebForms-era intranet systems" — no real vendor is being criticized. The argument applies *a fortiori* to desktop and Citrix-published systems; see [ADR-001](docs/adr/ADR-001-web-pastiche-over-desktop.md).
-
-Blog posts (one per act) will be linked here as they publish.
-
-## License
-
-MIT — see [LICENSE](LICENSE).
+Creates `data/veteran-erp.db` and `data/ledgermaster98.db` (SQLite) and fills them w
