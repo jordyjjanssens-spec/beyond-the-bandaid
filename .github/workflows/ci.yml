@@ -25,6 +25,18 @@ jobs:
       - name: Test
         run: dotnet test BeyondTheBandaid.sln --no-build --configuration Release --verbosity normal
 
+  process-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Validate sample invoices against decision tables
+        run: python3 tools/invoice-generator/validate.py
+
   docker-build:
     runs-on: ubuntu-latest
     steps:
